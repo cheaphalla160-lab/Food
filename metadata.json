@@ -1,0 +1,6 @@
+{
+  "name": "Sunny Kitchen: Slice, Sort & Speak Food Words",
+  "description": "Interactive English vocabulary game for students to slice 15 foods in 60 seconds, sort them onto 5 category plates (fast food, fruits, vegetables, nuts, grains), speak along, and compete on the class leaderboard.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": []
+}
