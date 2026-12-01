@@ -10,6 +10,21 @@ export default defineConfig(() => {
     plugins: [
       react(),
       tailwindcss(),
+      {
+        name: 'fix-src-assets-base-path',
+        apply: 'build',
+        transform(code: string) {
+          if (code.includes('/src/assets/')) {
+            return {
+              code: code.replaceAll('/src/assets/', '/Food/src/assets/'),
+              map: null,
+            };
+          }
+        },
+        transformIndexHtml(html: string) {
+          return html.replaceAll('/src/assets/', '/Food/src/assets/');
+        },
+      },
       // Copies src/assets into dist/ so root-relative URLs like
       // "/src/assets/images/..." (e.g. generate_image output) still resolve
       // in production builds. Do not remove.
